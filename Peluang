@@ -1,0 +1,1768 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menguasai Peluang dari Nol: Permutasi, Kombinasi, dan Peluang Kejadian</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA & RESET DASAR (100% CSS MURNI TANPA CDN)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-soft-blue: #eff6ff;
+      --bg-soft-teal: #f0fdfa;
+      --bg-soft-amber: #fffbeb;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --teal: #0d9488;
+      --teal-dark: #115e59;
+      --amber: #d97706;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. TIPOGRAFI MATEMATIKA & PECAHAN (.frac)
+       ========================================================================== */
+    .math {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.05em;
+      letter-spacing: 0.01em;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.25rem;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.35rem 0.14rem 0.35rem;
+      text-align: center;
+    }
+
+    .frac > span:last-child {
+      padding: 0.14rem 0.35rem 0 0.35rem;
+      text-align: center;
+    }
+
+    .formula-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      overflow-x: auto;
+    }
+
+    /* ==========================================================================
+       3. TATA LETAK & NAVIGASI STICKY
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.75rem;
+      overflow-x: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--bg-soft-blue);
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       4. HERO HEADER
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 3.25rem 0 3.5rem 0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .badge-accent {
+      background-color: rgba(251, 191, 36, 0.22);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+    }
+
+    .hero h1 {
+      margin: 0 0 1rem 0;
+      font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 1.75rem 0;
+      max-width: 720px;
+      font-size: 1.05rem;
+      color: #dbeafe;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       5. TOMBOL & KOMPONEN KARTU UMUM
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-white {
+      background-color: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-white:hover {
+      background-color: #f1f5f9;
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: #f1f5f9;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background-color: var(--teal-dark);
+    }
+
+    main {
+      padding: 2.5rem 0 4rem 0;
+    }
+
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      margin: 0 0 0.4rem 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .section-subtitle {
+      margin: 0 0 1.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       6. TUJUAN PEMBELAJARAN (GRID KARTU)
+       ========================================================================== */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .goal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1.1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .goal-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 8px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .goal-item p {
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       7. MATERI PEMBELAJARAN (TABS & KONTEN)
+       ========================================================================== */
+    .tabs-wrapper {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.75rem;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-content {
+      padding: 1.75rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-panel h3 {
+      margin: 0 0 0.65rem 0;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .sub-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .sub-card {
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sub-card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .sub-card h4 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .sub-card p {
+      margin: 0 0 0.75rem 0;
+      font-size: 0.9rem;
+      color: var(--text-body);
+    }
+
+    .callout-info {
+      background-color: var(--bg-soft-blue);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .callout-amber {
+      background-color: var(--bg-soft-amber);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+
+    /* Tabel Perbandingan */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      padding: 0.8rem 1rem;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 0.8rem 1rem;
+      border-top: 1px solid var(--border);
+      background-color: #ffffff;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--bg-subtle);
+    }
+
+    /* ==========================================================================
+       8. KALKULATOR INTERAKTIF MINI P(n, r) & C(n, r)
+       ========================================================================== */
+    .calc-box {
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .calc-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .calc-badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: rgba(20, 184, 166, 0.25);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      margin-bottom: 0.45rem;
+    }
+
+    .calc-header h3 {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.25rem;
+    }
+
+    .calc-header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      background-color: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 0.4rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #475569;
+      background-color: #1e293b;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .input-group input:focus {
+      outline: 2px solid #38bdf8;
+      border-color: transparent;
+    }
+
+    .calc-msg {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 0.8rem;
+      color: #fda4af;
+      display: none;
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .res-card {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .res-card.perm {
+      background-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .res-card.comb {
+      background-color: rgba(13, 148, 136, 0.25);
+    }
+
+    .res-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #93c5fd;
+    }
+
+    .res-card.comb .res-label {
+      color: #5eead4;
+    }
+
+    .res-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 0.25rem 0;
+      color: #ffffff;
+    }
+
+    .res-step {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      margin: 0;
+      font-family: "Cambria Math", Georgia, serif;
+    }
+
+    /* ==========================================================================
+       9. CONTOH SOAL & LATIHAN PILIHAN GANDA (A-E)
+       ========================================================================== */
+    .question-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .q-tag {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .q-tag.teal {
+      background-color: #ccfbf1;
+      color: var(--teal-dark);
+    }
+
+    .q-tag.indigo {
+      background-color: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .q-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 8px;
+      background-color: var(--text-main);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .q-stem-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-text {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--bg-soft-blue);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 6px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* State Pilihan Opsi */
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--bg-soft-blue);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+    }
+
+    .opt-btn.selected .opt-key {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background-color: var(--success-bg);
+      color: #064e3b;
+    }
+
+    .opt-btn.correct .opt-key {
+      background-color: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background-color: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .opt-btn.wrong .opt-key {
+      background-color: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .solution-panel {
+      display: none;
+      margin-top: 1rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border-left: 4px solid var(--primary);
+      font-size: 0.94rem;
+    }
+
+    .solution-panel.open {
+      display: block;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .solution-panel ol {
+      margin: 0.5rem 0;
+      padding-left: 1.35rem;
+    }
+
+    .solution-panel li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Panel Skor Latihan */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1.5rem;
+    }
+
+    .score-banner {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #ffffff;
+    }
+
+    .score-banner.show {
+      display: flex;
+    }
+
+    .score-big {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    /* ==========================================================================
+       10. REFLEKSI PEMBELAJARAN & TOAST NOTIFIKASI
+       ========================================================================== */
+    .reflection-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .reflection-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .reflection-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .reflection-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 999;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.2rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #334155;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      padding: 2rem 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 640px) {
+      .card, .tab-content, .calc-box, .question-card {
+        padding: 1.25rem;
+      }
+      .calc-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGASI ATAS -->
+  <nav class="navbar" aria-label="Navigasi Utama">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">P(A)</span>
+        <span>Matematika SMA/SMK</span>
+      </a>
+      <div class="nav-links">
+        <a href="#tujuan">Tujuan</a>
+        <a href="#materi">Materi &amp; Simulasi</a>
+        <a href="#contoh">Contoh Soal</a>
+        <a href="#latihan">Latihan Soal</a>
+        <a href="#refleksi">Refleksi</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFIKASI (PENGGANTI ALERT) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- HEADER / HERO -->
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Matematika SMA/SMK</span>
+        <span class="badge">Kelas XI / XII</span>
+        <span class="badge">Kaidah Pencacahan &amp; Peluang</span>
+        <span class="badge badge-accent">Estimasi 2 × 45 Menit</span>
+      </div>
+      <h1>Menguasai Peluang dari Nol: Menaklukkan Permutasi, Kombinasi, dan Peluang Kejadian</h1>
+      <p>
+        Media pembelajaran interaktif untuk memahami kapan urutan penyusunan diperhatikan, cara memilih kombinasi terbaik, hingga menghitung peluang suatu kejadian dalam kehidupan sehari-hari.
+      </p>
+      <div class="hero-actions">
+        <a href="#materi" class="btn btn-white">Mulai Belajar Materi</a>
+        <a href="#latihan" class="btn btn-outline-light">Kerjakan Latihan Soal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BAGIAN 1: TUJUAN PEMBELAJARAN -->
+    <section id="tujuan">
+      <div class="card">
+        <span class="section-kicker">Bagian 1 • Target Kompetensi</span>
+        <h2 class="section-title">Tujuan Pembelajaran</h2>
+        <p class="section-subtitle">Setelah mempelajari materi dan menyelesaikan latihan pada modul ini, kamu diharapkan mampu:</p>
+
+        <div class="goals-grid">
+          <div class="goal-item">
+            <span class="goal-num">1</span>
+            <p><strong>Membedakan</strong> permasalahan kontekstual yang diselesaikan menggunakan konsep permutasi dan kombinasi berdasarkan peran urutan penyusunan.</p>
+          </div>
+          <div class="goal-item">
+            <span class="goal-num" style="background-color: var(--teal);">2</span>
+            <p><strong>Menentukan</strong> banyaknya susunan atau pilihan objek menggunakan rumus permutasi (unsur berbeda, unsur sama, siklis) dan rumus kombinasi dengan tepat.</p>
+          </div>
+          <div class="goal-item">
+            <span class="goal-num" style="background-color: #4338ca;">3</span>
+            <p><strong>Menghitung</strong> nilai peluang suatu kejadian teoretis dengan memanfaatkan konsep ruang sampel dan kaidah pencacahan.</p>
+          </div>
+          <div class="goal-item">
+            <span class="goal-num" style="background-color: var(--amber);">4</span>
+            <p><strong>Menyelesaikan</strong> masalah sehari-hari yang berkaitan dengan permutasi, kombinasi, dan peluang secara sistematis dan logis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: MATERI PEMBELAJARAN & KALKULATOR MINI -->
+    <section id="materi">
+      <span class="section-kicker">Bagian 2 • Konsep Inti &amp; Eksplorasi</span>
+      <h2 class="section-title">Materi Pembelajaran</h2>
+      <p class="section-subtitle">Pilih tab submateri di bawah ini untuk mempelajari rumus, contoh dasar, dan perbedaannya.</p>
+
+      <div class="tabs-wrapper">
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="faktorial">0. Konsep Faktorial (n!)</button>
+          <button type="button" class="tab-btn" data-tab="permutasi">A. Permutasi</button>
+          <button type="button" class="tab-btn" data-tab="kombinasi">B. Kombinasi &amp; Perbandingan</button>
+          <button type="button" class="tab-btn" data-tab="peluang">C. Peluang Kejadian</button>
+        </div>
+
+        <div class="tab-content">
+          <!-- TAB 0: FAKTORIAL -->
+          <div id="panel-faktorial" class="tab-panel active">
+            <h3>Konsep Dasar Faktorial (<span class="math">n!</span>)</h3>
+            <p>
+              Pernahkah kamu menebak kode PIN ponsel, menyusun formasi tim futsal, atau menghitung kemungkinan menang undian? Semua situasi tersebut menggunakan logika kaidah pencacahan yang berawal dari <strong>notasi faktorial</strong>.
+            </p>
+            <div class="callout-info">
+              <strong>Definisi Faktorial:</strong><br />
+              Hasil perkalian semua bilangan asli secara berurutan dari <span class="math">n</span> sampai dengan <span class="math">1</span>:
+              <div class="formula-box">n! = n × (n − 1) × (n − 2) × … × 2 × 1</div>
+              <em>Catatan khusus:</em> <strong><span class="math">0! = 1</span></strong> dan <strong><span class="math">1! = 1</span></strong>.
+            </div>
+            <div class="sub-grid-3">
+              <div class="sub-card">
+                <span class="sub-card-tag">Contoh 1</span>
+                <h4>Menghitung 4!</h4>
+                <p class="math">4! = 4 × 3 × 2 × 1 = <strong>24</strong></p>
+              </div>
+              <div class="sub-card">
+                <span class="sub-card-tag">Contoh 2</span>
+                <h4>Menghitung 5!</h4>
+                <p class="math">5! = 5 × 4! = 5 × 24 = <strong>120</strong></p>
+              </div>
+              <div class="sub-card">
+                <span class="sub-card-tag">Trik Cepat</span>
+                <h4>Penyederhanaan Pecahan</h4>
+                <p class="math">
+                  <span class="frac"><span>7!</span><span>5!</span></span> =
+                  <span class="frac"><span>7 × 6 × 5!</span><span>5!</span></span> = 7 × 6 = <strong>42</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB A: PERMUTASI -->
+          <div id="panel-permutasi" class="tab-panel">
+            <h3>A. Permutasi (Urutan Diperhatikan: <span class="math">AB ≠ BA</span>)</h3>
+            <p>
+              <strong>Permutasi</strong> adalah susunan objek-objek yang <strong>memperhatikan urutan</strong>. Artinya, susunan <span class="math">AB</span> dianggap <strong>berbeda</strong> dengan <span class="math">BA</span> (misalnya: jabatan Ketua dan Wakil Ketua, Juara 1 dan Juara 2, atau susunan angka pada PIN).
+            </p>
+
+            <div class="sub-grid-3">
+              <div class="sub-card">
+                <div>
+                  <span class="sub-card-tag">1. Unsur Berbeda</span>
+                  <h4>Permutasi <span class="math">r</span> dari <span class="math">n</span> Unsur</h4>
+                  <p>Menyusun <span class="math">r</span> objek yang diambil dari <span class="math">n</span> objek berbeda (<span class="math">r ≤ n</span>).</p>
+                </div>
+                <div class="formula-box">
+                  P(n, r) = <span class="frac"><span>n!</span><span>(n − r)!</span></span>
+                </div>
+              </div>
+
+              <div class="sub-card">
+                <div>
+                  <span class="sub-card-tag">2. Unsur Sama</span>
+                  <h4>Permutasi Unsur Kembar</h4>
+                  <p>Menyusun <span class="math">n</span> objek yang memuat unsur kembar sebanyak <span class="math">k<sub>1</sub>, k<sub>2</sub>, …, k<sub>m</sub></span>.</p>
+                </div>
+                <div class="formula-box">
+                  P = <span class="frac"><span>n!</span><span>k<sub>1</sub>! · k<sub>2</sub>! · … · k<sub>m</sub>!</span></span>
+                </div>
+              </div>
+
+              <div class="sub-card">
+                <div>
+                  <span class="sub-card-tag">3. Melingkar</span>
+                  <h4>Permutasi Siklis</h4>
+                  <p>Menyusun <span class="math">n</span> objek berbeda dalam posisi melingkar (seperti duduk mengelilingi meja bundar).</p>
+                </div>
+                <div class="formula-box">
+                  P<sub>siklis</sub> = (n − 1)!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB B: KOMBINASI -->
+          <div id="panel-kombinasi" class="tab-panel">
+            <h3>B. Kombinasi (Urutan Tidak Diperhatikan: <span class="math">AB = BA</span>)</h3>
+            <p>
+              <strong>Kombinasi</strong> adalah pemilihan objek-objek yang <strong>tidak memperhatikan urutan</strong>. Artinya, pilihan <span class="math">{A, B}</span> dianggap <strong>sama</strong> dengan <span class="math">{B, A}</span> (misalnya: memilih 3 perwakilan kelas, mengambil 2 bola sekaligus dari kotak, atau mencampur warna cat).
+            </p>
+
+            <div class="formula-box">
+              C(n, r) = <span class="frac"><span>n!</span><span>r! · (n − r)!</span></span> &nbsp;&nbsp;(dengan syarat r ≤ n)
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 24%;">Pembeda Utama</th>
+                    <th style="width: 38%;">Permutasi</th>
+                    <th style="width: 38%;">Kombinasi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Aturan Urutan</strong></td>
+                    <td><strong>Penting / Diperhatikan</strong> (<span class="math">AB ≠ BA</span>)</td>
+                    <td><strong>Tidak Penting / Diabaikan</strong> (<span class="math">AB = BA</span>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kata Kunci Soal</strong></td>
+                    <td>Susunan, jabatan, peringkat/juara, kode, PIN, duduk berjajar atau melingkar.</td>
+                    <td>Memilih tim/kelompok, mengambil sekaligus, berjabat tangan, campuran warna.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Banyaknya Hasil</strong></td>
+                    <td>Selalu lebih banyak atau sama dengan kombinasi.</td>
+                    <td>Lebih sedikit karena susunan kembar dianggap satu kelompok.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB C: PELUANG KEJADIAN -->
+          <div id="panel-peluang" class="tab-panel">
+            <h3>C. Peluang Kejadian Teoretis</h3>
+            <p>
+              <strong>Peluang</strong> mengukur seberapa besar kemungkinan suatu kejadian akan terjadi dalam suatu percobaan acak.
+            </p>
+            <ul>
+              <li><strong>Ruang Sampel (<span class="math">S</span>):</strong> Himpunan semua hasil yang mungkin terjadi dari suatu percobaan. Banyak anggotanya ditulis <span class="math">n(S)</span>.</li>
+              <li><strong>Titik Sampel:</strong> Setiap anggota tunggal yang berada di dalam ruang sampel <span class="math">S</span>.</li>
+              <li><strong>Kejadian (<span class="math">A</span>):</strong> Himpunan bagian dari ruang sampel yang diharapkan terjadi. Banyak anggotanya ditulis <span class="math">n(A)</span>.</li>
+            </ul>
+
+            <div class="formula-box">
+              P(A) = <span class="frac"><span>n(A)</span><span>n(S)</span></span> &nbsp;&nbsp;dengan rentang nilai&nbsp;&nbsp; 0 ≤ P(A) ≤ 1
+            </div>
+
+            <ul>
+              <li>Jika <strong><span class="math">P(A) = 0</span></strong>, kejadian tersebut <strong>mustahil</strong> terjadi (contoh: muncul mata dadu 7 pada dadu bersisi enam).</li>
+              <li>Jika <strong><span class="math">P(A) = 1</span></strong>, kejadian tersebut <strong>pasti</strong> terjadi (contoh: matahari terbit dari timur).</li>
+            </ul>
+
+            <div class="callout-amber">
+              <strong>Keterkaitan dengan Permutasi &amp; Kombinasi:</strong> Pada soal pengambilan beberapa objek sekaligus (seperti mengambil 2 bola dari kotak) atau penyusunan kode tertentu, nilai <span class="math">n(A)</span> dan <span class="math">n(S)</span> dihitung terlebih dahulu menggunakan rumus kombinasi atau permutasi!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KALKULATOR INTERAKTIF MINI -->
+      <div class="calc-box">
+        <div class="calc-header">
+          <span class="calc-badge">Bonus Fitur Interaktif</span>
+          <h3>Kalkulator Mini Permutasi <span class="math">P(n, r)</span> &amp; Kombinasi <span class="math">C(n, r)</span></h3>
+          <p>Ubah nilai <span class="math">n</span> dan <span class="math">r</span> (maksimal <span class="math">n = 20</span>) untuk melihat perbandingan hasil dan langkah perhitungannya secara otomatis.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label for="input-n">Total Objek (<span class="math">n</span>)</label>
+              <input type="number" id="input-n" min="0" max="20" value="7" />
+            </div>
+            <div class="input-group">
+              <label for="input-r">Objek Diambil (<span class="math">r</span>)</label>
+              <input type="number" id="input-r" min="0" max="20" value="3" />
+            </div>
+            <p id="calc-warning" class="calc-msg">Catatan: Pastikan nilai memenuhi syarat 0 ≤ r ≤ n ≤ 20.</p>
+          </div>
+
+          <div class="calc-results">
+            <div class="res-card perm">
+              <span class="res-label">Permutasi • P(n, r)</span>
+              <div id="out-perm" class="res-value">210</div>
+              <p id="step-perm" class="res-step">P(7, 3) = 7! / (7 − 3)! = 210</p>
+            </div>
+            <div class="res-card comb">
+              <span class="res-label">Kombinasi • C(n, r)</span>
+              <div id="out-comb" class="res-value">35</div>
+              <p id="step-comb" class="res-step">C(7, 3) = 7! / (3! · 4!) = 35</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: CONTOH SOAL & PEMBAHASAN INTERAKTIF -->
+    <section id="contoh">
+      <span class="section-kicker">Bagian 3 • Pemahaman Konsep</span>
+      <h2 class="section-title">Contoh Soal &amp; Pembahasan Interaktif</h2>
+      <p class="section-subtitle">Coba pilih salah satu opsi (A–E) terlebih dahulu, lalu klik tombol pembahasan untuk mengecek alasan pemilihan rumus dan langkah hitungannya.</p>
+
+      <div id="examples-list"></div>
+    </section>
+
+    <!-- BAGIAN 4: LATIHAN SOAL PILIHAN GANDA (7 SOAL A-E) -->
+    <section id="latihan">
+      <div class="card">
+        <span class="section-kicker">Bagian 4 • Evaluasi Mandiri</span>
+        <h2 class="section-title">Latihan Soal Pilihan Ganda (A–E)</h2>
+        <p class="section-subtitle">Jawab ketujuh soal berikut secara mandiri, kemudian tekan tombol <strong>Periksa Jawaban &amp; Lihat Skor</strong>.</p>
+
+        <div id="quiz-list"></div>
+
+        <div class="quiz-toolbar">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+            <button type="button" id="btn-submit-quiz" class="btn btn-primary">Periksa Jawaban &amp; Lihat Skor</button>
+            <button type="button" id="btn-reset-quiz" class="btn btn-secondary">Ulangi Latihan</button>
+          </div>
+
+          <div id="score-banner" class="score-banner">
+            <div>
+              <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #bae6fd; font-weight: 700;">Skor Akhir Kamu</div>
+              <div id="score-number" class="score-big">0 / 100</div>
+            </div>
+            <div id="score-summary" style="font-size: 0.88rem; color: #e0f2fe;">Benar 0 dari 7 soal</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5: REFLEKSI PEMBELAJARAN INTERAKTIF -->
+    <section id="refleksi">
+      <div class="card">
+        <span class="section-kicker">Bagian 5 • Evaluasi Diri</span>
+        <h2 class="section-title">Refleksi Pembelajaran</h2>
+        <p class="section-subtitle">Isi catatan singkat di bawah ini untuk mengevaluasi pemahamanmu, lalu salin hasilnya untuk dikumpulkan kepada guru.</p>
+
+        <div class="reflection-group">
+          <label for="ref-q1">1. Bagian mana dari permutasi, kombinasi, atau peluang yang paling mudah dan paling menantang bagimu? Jelaskan alasannya!</label>
+          <textarea id="ref-q1" placeholder="Tuliskan jawaban refleksimu di sini..."></textarea>
+        </div>
+
+        <div class="reflection-group">
+          <label for="ref-q2">2. Bagaimana cara cepatmu membedakan soal cerita yang harus diselesaikan menggunakan permutasi dan kombinasi?</label>
+          <textarea id="ref-q2" placeholder="Tuliskan strategimu membedakan permutasi vs kombinasi..."></textarea>
+        </div>
+
+        <div class="reflection-group">
+          <label for="ref-q3">3. Apa satu hal baru yang kamu pelajari hari ini dan bagaimana penerapannya dalam kehidupan sehari-hari?</label>
+          <textarea id="ref-q3" placeholder="Tuliskan contoh penerapannya di kehidupan sehari-hari..."></textarea>
+        </div>
+
+        <button type="button" id="btn-copy-reflection" class="btn btn-teal">Salin Hasil Refleksi</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong style="color: #f8fafc;">Media Pembelajaran Matematika SMA/SMK — Permutasi, Kombinasi &amp; Peluang</strong>
+      <span>Mandiri 100% (Offline-Ready &amp; GitHub Pages Ready)</span>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       VANILLA JAVASCRIPT (100% MANDIRI TANPA LIBRARY EKSTERNAL)
+       ========================================================================== -->
+  <script>
+    (function () {
+      // Helper membuat pecahan HTML rapi
+      function frac(num, den) {
+        return '<span class="frac"><span>' + num + '</span><span>' + den + '</span></span>';
+      }
+
+      // Helper Notifikasi Toast
+      var toastTimer = null;
+      function showToast(msg) {
+        var toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 3200);
+      }
+
+      // 1. Navigasi Tab Materi
+      var tabButtons = document.querySelectorAll('.tab-btn');
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabButtons.forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('panel-' + target).classList.add('active');
+        });
+      });
+
+      // 2. Kalkulator Mini P(n, r) dan C(n, r)
+      function factorial(num) {
+        var res = 1;
+        for (var i = 2; i <= num; i++) {
+          res *= i;
+        }
+        return res;
+      }
+
+      function updateCalculator() {
+        var nVal = parseInt(document.getElementById('input-n').value, 10);
+        var rVal = parseInt(document.getElementById('input-r').value, 10);
+        var warn = document.getElementById('calc-warning');
+        var outPerm = document.getElementById('out-perm');
+        var stepPerm = document.getElementById('step-perm');
+        var outComb = document.getElementById('out-comb');
+        var stepComb = document.getElementById('step-comb');
+
+        if (isNaN(nVal) || isNaN(rVal) || nVal < 0 || rVal < 0 || nVal > 20 || rVal > nVal) {
+          warn.style.display = 'block';
+          outPerm.textContent = '-';
+          outComb.textContent = '-';
+          stepPerm.textContent = 'Syarat: 0 ≤ r ≤ n ≤ 20';
+          stepComb.textContent = 'Syarat: 0 ≤ r ≤ n ≤ 20';
+          return;
+        }
+
+        warn.style.display = 'none';
+        var perm = factorial(nVal) / factorial(nVal - rVal);
+        var comb = perm / factorial(rVal);
+
+        outPerm.textContent = perm.toLocaleString('id-ID');
+        stepPerm.textContent = 'P(' + nVal + ', ' + rVal + ') = ' + nVal + '! / (' + nVal + ' − ' + rVal + ')! = ' + perm.toLocaleString('id-ID');
+
+        outComb.textContent = comb.toLocaleString('id-ID');
+        stepComb.textContent = 'C(' + nVal + ', ' + rVal + ') = ' + nVal + '! / (' + rVal + '! · ' + (nVal - rVal) + '!) = ' + comb.toLocaleString('id-ID');
+      }
+
+      document.getElementById('input-n').addEventListener('input', updateCalculator);
+      document.getElementById('input-r').addEventListener('input', updateCalculator);
+      updateCalculator();
+
+      // 3. Data & Render Contoh Soal (3 Soal Kontekstual)
+      var examplesData = [
+        {
+          id: 'ex1',
+          tag: 'Contoh 1 • Permutasi',
+          tagClass: '',
+          question: 'Dalam pemilihan pengurus OSIS yang terdiri dari <strong>Ketua, Sekretaris, dan Bendahara</strong>, terdapat 7 kandidat terbaik yang memenuhi syarat. Banyaknya susunan pengurus inti yang mungkin terbentuk adalah ….',
+          options: [
+            { key: 'A', text: '35 susunan' },
+            { key: 'B', text: '42 susunan' },
+            { key: 'C', text: '120 susunan' },
+            { key: 'D', text: '210 susunan' },
+            { key: 'E', text: '5.040 susunan' }
+          ],
+          answer: 'D',
+          steps: [
+            '<strong>Alasan Pemilihan Rumus:</strong> Jabatan Ketua, Sekretaris, dan Bendahara memiliki tingkatan tugas berbeda. Budi menjadi Ketua dan Ani menjadi Sekretaris berbeda dengan Ani menjadi Ketua dan Budi menjadi Sekretaris. Karena <strong>urutan diperhatikan</strong>, gunakan <strong>Permutasi</strong>.',
+            '<strong>Identifikasi Unsur:</strong> Total kandidat <span class="math">n = 7</span>, dan posisi jabatan yang diisi <span class="math">r = 3</span>.',
+            '<strong>Proses Perhitungan:</strong><br><span class="math">P(7, 3) = ' + frac('7!', '(7 − 3)!') + ' = ' + frac('7!', '4!') + ' = ' + frac('7 × 6 × 5 × 4!', '4!') + ' = 7 × 6 × 5 = <strong>210 susunan</strong></span>.'
+          ]
+        },
+        {
+          id: 'ex2',
+          tag: 'Contoh 2 • Kombinasi',
+          tagClass: 'teal',
+          question: 'Sebuah tim futsal sekolah akan mengirimkan 5 pemain inti untuk bertanding. Jika pelatih memiliki 9 pemain dengan kemampuan merata di segala posisi, banyaknya cara pelatih memilih susunan pemain inti tersebut adalah ….',
+          options: [
+            { key: 'A', text: '45 cara' },
+            { key: 'B', text: '126 cara' },
+            { key: 'C', text: '252 cara' },
+            { key: 'D', text: '3.024 cara' },
+            { key: 'E', text: '15.120 cara' }
+          ],
+          answer: 'B',
+          steps: [
+            '<strong>Alasan Pemilihan Rumus:</strong> Pelatih hanya memilih 5 orang untuk membentuk satu kelompok tim inti tanpa membedakan posisi spesifik. Memilih {A, B, C, D, E} sama saja dengan {E, D, C, B, A}. Karena <strong>urutan tidak diperhatikan</strong>, gunakan <strong>Kombinasi</strong>.',
+            '<strong>Identifikasi Unsur:</strong> Total pemain <span class="math">n = 9</span>, dan pemain yang dipilih <span class="math">r = 5</span>.',
+            '<strong>Proses Perhitungan:</strong><br><span class="math">C(9, 5) = ' + frac('9!', '5! · (9 − 5)!') + ' = ' + frac('9 × 8 × 7 × 6 × 5!', '5! · (4 × 3 × 2 × 1)') + ' = ' + frac('3.024', '24') + ' = <strong>126 cara</strong></span>.'
+          ]
+        },
+        {
+          id: 'ex3',
+          tag: 'Contoh 3 • Peluang Kejadian',
+          tagClass: 'indigo',
+          question: 'Di dalam sebuah kotak terdapat 6 bola merah dan 4 bola biru. Jika diambil <strong>2 bola sekaligus</strong> secara acak dari kotak tersebut, peluang terambilnya <strong>1 bola merah dan 1 bola biru</strong> adalah ….',
+          options: [
+            { key: 'A', text: frac('2', '15') },
+            { key: 'B', text: frac('4', '15') },
+            { key: 'C', text: frac('6', '15') },
+            { key: 'D', text: frac('8', '15') },
+            { key: 'E', text: frac('12', '15') }
+          ],
+          answer: 'D',
+          steps: [
+            '<strong>Alasan Pemilihan Rumus:</strong> Kata kunci <em>"diambil 2 bola sekaligus"</em> menandakan urutan tidak diperhatikan, sehingga <span class="math">n(S)</span> dan <span class="math">n(A)</span> dihitung menggunakan <strong>Kombinasi</strong>.',
+            '<strong>Hitung Ruang Sampel <span class="math">n(S)</span>:</strong> Total bola <span class="math">6 + 4 = 10</span> bola, diambil 2 bola sekaligus:<br><span class="math">n(S) = C(10, 2) = ' + frac('10!', '2! · 8!') + ' = ' + frac('10 × 9', '2 × 1') + ' = <strong>45</strong></span>.',
+            '<strong>Hitung Titik Sampel Kejadian <span class="math">n(A)</span>:</strong> Terambil 1 bola merah (dari 6 merah) <strong>dan</strong> 1 bola biru (dari 4 biru):<br><span class="math">n(A) = C(6, 1) × C(4, 1) = 6 × 4 = <strong>24</strong></span>.',
+            '<strong>Hitung Peluang <span class="math">P(A)</span>:</strong><br><span class="math">P(A) = ' + frac('n(A)', 'n(S)') + ' = ' + frac('24', '45') + ' = <strong>' + frac('8', '15') + '</strong></span> (disederhanakan dengan membagi pembilang dan penyebut dengan 3).'
+          ]
+        }
+      ];
+
+      var examplesContainer = document.getElementById('examples-list');
+      examplesData.forEach(function (ex, idx) {
+        var article = document.createElement('article');
+        article.className = 'question-card';
+
+        var optionsHtml = ex.options.map(function (opt) {
+          return '<button type="button" class="opt-btn" data-ex="' + idx + '" data-key="' + opt.key + '">' +
+            '<span class="opt-key">' + opt.key + '</span>' +
+            '<span>' + opt.text + '</span>' +
+            '</button>';
+        }).join('');
+
+        var stepsHtml = ex.steps.map(function (s) {
+          return '<li>' + s + '</li>';
+        }).join('');
+
+        article.innerHTML =
+          '<div class="q-header">' +
+            '<span class="q-tag ' + ex.tagClass + '">' + ex.tag + '</span>' +
+            '<span id="ex-status-' + idx + '" style="font-size: 0.85rem; font-weight: 700;"></span>' +
+          '</div>' +
+          '<p class="q-text" style="margin-bottom: 1rem;">' + ex.question + '</p>' +
+          '<div class="options-grid">' + optionsHtml + '</div>' +
+          '<button type="button" class="btn btn-secondary toggle-ex-btn" data-target="ex-sol-' + idx + '" style="font-size: 0.84rem; padding: 0.5rem 0.95rem;">' +
+            'Tampilkan Pembahasan Langkah demi Langkah ▾' +
+          '</button>' +
+          '<div id="ex-sol-' + idx + '" class="solution-panel">' +
+            '<strong>Pembahasan Langkah demi Langkah:</strong>' +
+            '<ol>' + stepsHtml + '</ol>' +
+            '<div style="font-weight: 800; color: var(--success); margin-top: 0.4rem;">Jawaban Benar: ' + ex.answer + '</div>' +
+          '</div>';
+
+        examplesContainer.appendChild(article);
+      });
+
+      // Interaksi Klik Opsi Contoh Soal
+      examplesContainer.addEventListener('click', function (e) {
+        var optBtn = e.target.closest('.opt-btn');
+        if (optBtn) {
+          var exIdx = parseInt(optBtn.getAttribute('data-ex'), 10);
+          var chosen = optBtn.getAttribute('data-key');
+          var exObj = examplesData[exIdx];
+          var card = optBtn.closest('.question-card');
+          var statusEl = document.getElementById('ex-status-' + exIdx);
+
+          card.querySelectorAll('.opt-btn').forEach(function (b) {
+            b.classList.remove('correct', 'wrong');
+          });
+
+          if (chosen === exObj.answer) {
+            optBtn.classList.add('correct');
+            statusEl.textContent = '✓ Tepat sekali! Jawaban benar.';
+            statusEl.style.color = 'var(--success)';
+          } else {
+            optBtn.classList.add('wrong');
+            statusEl.textContent = '✕ Belum tepat (' + chosen + '). Coba lagi atau buka pembahasan!';
+            statusEl.style.color = 'var(--danger)';
+          }
+          return;
+        }
+
+        var toggleBtn = e.target.closest('.toggle-ex-btn');
+        if (toggleBtn) {
+          var targetId = toggleBtn.getAttribute('data-target');
+          var panel = document.getElementById(targetId);
+          var isOpen = panel.classList.toggle('open');
+          toggleBtn.textContent = isOpen
+            ? 'Sembunyikan Pembahasan Langkah demi Langkah ▴'
+            : 'Tampilkan Pembahasan Langkah demi Langkah ▾';
+        }
+      });
+
+      // 4. Data & Render Latihan Soal (7 Soal Pilihan Ganda A-E)
+      var quizData = [
+        {
+          num: 1,
+          question: 'Banyaknya susunan kata berbeda yang dapat dibentuk dari semua huruf pada kata <strong>"STATISTIKA"</strong> adalah ….',
+          options: [
+            { key: 'A', text: '36.288 susunan' },
+            { key: 'B', text: '50.400 susunan' },
+            { key: 'C', text: '75.600 susunan' },
+            { key: 'D', text: '151.200 susunan' },
+            { key: 'E', text: '302.400 susunan' }
+          ],
+          answer: 'C',
+          explanation: 'Kata "STATISTIKA" terdiri dari 10 huruf dengan unsur sama: S = 2, T = 3, A = 2, I = 2, K = 1. Menggunakan permutasi unsur sama: <span class="math">P = ' + frac('10!', '2! · 3! · 2! · 2!') + ' = ' + frac('3.628.800', '2 × 6 × 2 × 2') + ' = ' + frac('3.628.800', '48') + ' = <strong>75.600 susunan</strong></span>.'
+        },
+        {
+          num: 2,
+          question: 'Enam orang anggota karang taruna sedang mengadakan rapat dengan duduk mengelilingi sebuah meja bundar. Jika ketua dan wakil ketua harus selalu duduk berdampingan, banyaknya posisi duduk yang mungkin adalah ….',
+          options: [
+            { key: 'A', text: '24 posisi' },
+            { key: 'B', text: '48 posisi' },
+            { key: 'C', text: '120 posisi' },
+            { key: 'D', text: '240 posisi' },
+            { key: 'E', text: '720 posisi' }
+          ],
+          answer: 'B',
+          explanation: 'Ketua dan wakil ketua diikat menjadi 1 kesatuan sehingga dianggap <span class="math">6 − 1 = 5</span> objek melingkar. Permutasi siklis = <span class="math">(5 − 1)! = 4! = 24</span>. Karena ketua dan wakil ketua dapat bertukar tempat (<span class="math">2! = 2</span> cara), total posisi duduk = <span class="math">24 × 2 = <strong>48 posisi</strong></span>.'
+        },
+        {
+          num: 3,
+          question: 'Dalam sebuah pertemuan bisnis yang dihadiri oleh 12 orang, setiap peserta saling berjabat tangan satu sama lain tepat satu kali. Banyaknya jabat tangan yang terjadi seluruhnya adalah ….',
+          options: [
+            { key: 'A', text: '24 kali' },
+            { key: 'B', text: '66 kali' },
+            { key: 'C', text: '120 kali' },
+            { key: 'D', text: '132 kali' },
+            { key: 'E', text: '144 kali' }
+          ],
+          answer: 'B',
+          explanation: 'Jabat tangan melibatkan 2 orang tanpa memperhatikan urutan (A berjabat dengan B sama dengan B berjabat dengan A): <span class="math">C(12, 2) = ' + frac('12!', '2! · 10!') + ' = ' + frac('12 × 11', '2') + ' = <strong>66 kali</strong></span>.'
+        },
+        {
+          num: 4,
+          question: 'Seorang siswa diminta mengerjakan 8 dari 10 soal ujian matematika yang tersedia. Jika soal nomor 1 sampai nomor 3 wajib dikerjakan, banyaknya pilihan soal yang dapat diambil siswa tersebut adalah ….',
+          options: [
+            { key: 'A', text: '21 pilihan' },
+            { key: 'B', text: '35 pilihan' },
+            { key: 'C', text: '45 pilihan' },
+            { key: 'D', text: '56 pilihan' },
+            { key: 'E', text: '120 pilihan' }
+          ],
+          answer: 'A',
+          explanation: 'Dari 10 soal tersedia, 3 soal wajib dikerjakan. Sisa soal yang bisa dipilih adalah <span class="math">10 − 3 = 7</span> soal, dan siswa tinggal memilih <span class="math">8 − 3 = 5</span> soal lagi: <span class="math">C(7, 5) = ' + frac('7!', '5! · 2!') + ' = ' + frac('7 × 6', '2') + ' = <strong>21 pilihan</strong></span>.'
+        },
+        {
+          num: 5,
+          question: 'Dua buah dadu bersisi enam dilemparkan secara bersamaan satu kali. Peluang munculnya mata dadu berjumlah 9 atau 10 adalah ….',
+          options: [
+            { key: 'A', text: frac('5', '36') },
+            { key: 'B', text: frac('7', '36') },
+            { key: 'C', text: frac('8', '36') },
+            { key: 'D', text: frac('9', '36') },
+            { key: 'E', text: frac('11', '36') }
+          ],
+          answer: 'B',
+          explanation: 'Ruang sampel dua dadu <span class="math">n(S) = 6 × 6 = 36</span>. Jumlah 9 ada 4 pasang: (3,6), (4,5), (5,4), (6,3). Jumlah 10 ada 3 pasang: (4,6), (5,5), (6,4). Total <span class="math">n(A) = 4 + 3 = 7</span>, sehingga <span class="math">P(A) = <strong>' + frac('7', '36') + '</strong></span>.'
+        },
+        {
+          num: 6,
+          question: 'Sebuah keranjang berisi 5 mangga manis dan 3 mangga masam. Ibu mengambil 3 buah mangga sekaligus secara acak. Peluang terambilnya ketiganya mangga manis adalah ….',
+          options: [
+            { key: 'A', text: frac('5', '56') },
+            { key: 'B', text: frac('10', '56') },
+            { key: 'C', text: frac('15', '56') },
+            { key: 'D', text: frac('25', '56') },
+            { key: 'E', text: frac('30', '56') }
+          ],
+          answer: 'B',
+          explanation: 'Total mangga <span class="math">5 + 3 = 8</span> buah, diambil 3 sekaligus: <span class="math">n(S) = C(8, 3) = ' + frac('8 × 7 × 6', '3 × 2 × 1') + ' = 56</span>. Terambil 3 mangga manis dari 5 mangga manis: <span class="math">n(A) = C(5, 3) = ' + frac('5 × 4', '2 × 1') + ' = 10</span>. Jadi, <span class="math">P(A) = <strong>' + frac('10', '56') + '</strong></span>.'
+        },
+        {
+          num: 7,
+          question: 'Sebuah password brankas terdiri dari 4 angka berbeda yang disusun dari angka 1, 2, 3, 4, 5, dan 6. Jika brankas tersebut akan dibuka secara acak, peluang langsung berhasil menebak password pada percobaan pertama adalah ….',
+          options: [
+            { key: 'A', text: frac('1', '15') },
+            { key: 'B', text: frac('1', '24') },
+            { key: 'C', text: frac('1', '120') },
+            { key: 'D', text: frac('1', '360') },
+            { key: 'E', text: frac('1', '1.296') }
+          ],
+          answer: 'D',
+          explanation: 'Menyusun 4 angka berbeda dari 6 angka memperhatikan urutan: <span class="math">n(S) = P(6, 4) = ' + frac('6!', '(6 − 4)!') + ' = 6 × 5 × 4 × 3 = 360</span> susunan. Karena password yang benar hanya ada 1 susunan (<span class="math">n(A) = 1</span>), peluangnya adalah <span class="math"><strong>' + frac('1', '360') + '</strong></span>.'
+        }
+      ];
+
+      var userAnswers = {};
+      var quizGraded = false;
+      var quizContainer = document.getElementById('quiz-list');
+
+      function renderQuiz() {
+        quizContainer.innerHTML = '';
+        quizData.forEach(function (q, idx) {
+          var div = document.createElement('div');
+          div.className = 'question-card';
+          div.id = 'quiz-card-' + idx;
+
+          var optsHtml = q.options.map(function (opt) {
+            return '<button type="button" class="opt-btn quiz-opt" data-q="' + idx + '" data-key="' + opt.key + '">' +
+              '<span class="opt-key">' + opt.key + '</span>' +
+              '<span>' + opt.text + '</span>' +
+              '</button>';
+          }).join('');
+
+          div.innerHTML =
+            '<div class="q-stem-row">' +
+              '<span class="q-num-badge">' + q.num + '</span>' +
+              '<p class="q-text">' + q.question + '</p>' +
+            '</div>' +
+            '<div class="options-grid">' + optsHtml + '</div>' +
+            '<div id="quiz-exp-' + idx + '" class="solution-panel">' +
+              '<div id="quiz-verdict-' + idx + '" style="font-weight: 800; margin-bottom: 0.35rem;"></div>' +
+              '<div>' + q.explanation + '</div>' +
+            '</div>';
+
+          quizContainer.appendChild(div);
+        });
+      }
+
+      renderQuiz();
+
+      // Memilih Opsi Latihan
+      quizContainer.addEventListener('click', function (e) {
+        if (quizGraded) return;
+        var btn = e.target.closest('.quiz-opt');
+        if (!btn) return;
+
+        var qIdx = parseInt(btn.getAttribute('data-q'), 10);
+        var key = btn.getAttribute('data-key');
+        userAnswers[qIdx] = key;
+
+        var card = document.getElementById('quiz-card-' + qIdx);
+        card.querySelectorAll('.quiz-opt').forEach(function (b) {
+          b.classList.remove('selected');
+        });
+        btn.classList.add('selected');
+      });
+
+      // Periksa Jawaban & Skor
+      document.getElementById('btn-submit-quiz').addEventListener('click', function () {
+        var totalAnswered = Object.keys(userAnswers).length;
+        if (totalAnswered < quizData.length) {
+          showToast('Masih ada ' + (quizData.length - totalAnswered) + ' soal yang belum dipilih. Lengkapi semua soal dulu ya!');
+          return;
+        }
+
+        quizGraded = true;
+        var correctCount = 0;
+
+        quizData.forEach(function (q, idx) {
+          var chosen = userAnswers[idx];
+          var isCorrect = chosen === q.answer;
+          if (isCorrect) correctCount++;
+
+          var card = document.getElementById('quiz-card-' + idx);
+          var expPanel = document.getElementById('quiz-exp-' + idx);
+          var verdictEl = document.getElementById('quiz-verdict-' + idx);
+
+          card.querySelectorAll('.quiz-opt').forEach(function (b) {
+            b.disabled = true;
+            b.classList.remove('selected');
+            var optKey = b.getAttribute('data-key');
+            if (optKey === q.answer) {
+              b.classList.add('correct');
+            } else if (optKey === chosen && !isCorrect) {
+              b.classList.add('wrong');
+            }
+          });
+
+          if (isCorrect) {
+            verdictEl.textContent = '✓ Jawaban Kamu Benar • Kunci: ' + q.answer;
+            verdictEl.style.color = 'var(--success)';
+            expPanel.style.borderLeftColor = 'var(--success)';
+          } else {
+            verdictEl.textContent = '✕ Jawaban Kamu Salah (' + chosen + ') • Kunci: ' + q.answer;
+            verdictEl.style.color = 'var(--danger)';
+            expPanel.style.borderLeftColor = 'var(--danger)';
+          }
+
+          expPanel.classList.add('open');
+        });
+
+        var finalScore = Math.round((correctCount / quizData.length) * 100);
+        document.getElementById('score-number').textContent = finalScore + ' / 100';
+        document.getElementById('score-summary').textContent = 'Benar ' + correctCount + ' dari ' + quizData.length + ' soal';
+        document.getElementById('score-banner').classList.add('show');
+        showToast('Penilaian selesai! Skor kamu: ' + finalScore + ' / 100');
+      });
+
+      // Ulangi Latihan
+      document.getElementById('btn-reset-quiz').addEventListener('click', function () {
+        userAnswers = {};
+        quizGraded = false;
+        document.getElementById('score-banner').classList.remove('show');
+        renderQuiz();
+        showToast('Latihan soal berhasil direset. Silakan kerjakan kembali!');
+      });
+
+      // 5. Salin Hasil Refleksi Pembelajaran
+      document.getElementById('btn-copy-reflection').addEventListener('click', function () {
+        var r1 = document.getElementById('ref-q1').value.trim() || '(Belum diisi)';
+        var r2 = document.getElementById('ref-q2').value.trim() || '(Belum diisi)';
+        var r3 = document.getElementById('ref-q3').value.trim() || '(Belum diisi)';
+
+        var output = [
+          'REFLEKSI PEMBELAJARAN MATEMATIKA (SMA/SMK KELAS XI–XII)',
+          'Materi: Permutasi, Kombinasi, dan Peluang Kejadian',
+          '==========================================================',
+          '',
+          '1. Bagian paling mudah dan paling menantang:',
+          r1,
+          '',
+          '2. Cara cepat membedakan soal permutasi dan kombinasi:',
+          r2,
+          '',
+          '3. Hal baru yang dipelajari & penerapannya sehari-hari:',
+          r3
+        ].join('\n');
+
+        var tempTextarea = document.createElement('textarea');
+        tempTextarea.value = output;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+
+        try {
+          document.execCommand('copy');
+          showToast('Hasil refleksi berhasil disalin ke clipboard!');
+        } catch (err) {
+          showToast('Gagal menyalin otomatis. Silakan blok dan salin manual.');
+        }
+
+        document.body.removeChild(tempTextarea);
+      });
+    })();
+  </script>
+</body>
+</html>
+```
